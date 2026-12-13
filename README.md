@@ -2,7 +2,9 @@
 
 这里集中管理 EduSDK 在线课堂的缺陷、性能、跨平台验证、文档和教学体验建议。欢迎开发者、老师和集成团队提供可复现的反馈。
 
-[浏览全部问题](https://github.com/eduskit/eduskit-issues/issues) · [提交反馈](https://github.com/eduskit/eduskit-issues/issues/new/choose)
+[首轮问题索引](INDEX.md) · [浏览全部问题](https://github.com/eduskit/eduskit-issues/issues) · [提交反馈](https://github.com/eduskit/eduskit-issues/issues/new/choose)
+
+[优先处理的 P0](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [缺陷](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3Abug) · [性能](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3Aperformance) · [待验证](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [文档](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3Adocs) · [改进](https://github.com/eduskit/eduskit-issues/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
 
 ## 如何反馈
 
