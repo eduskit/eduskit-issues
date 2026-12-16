@@ -1,0 +1,41 @@
+name: Sync reviewed classroom issues
+on:
+  push:
+    branches: [bot/closure-1216]
+    paths: ['.github/workflows/sync-reviewed-issues.yml']
+permissions:
+  issues: write
+jobs:
+  record:
+    if: github.repository == 'eduskit/eduskit-issues' && github.actor == 'eduskit-release-bot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const rows=[[71, "partial", "样例教务已修复离线漏分。test/quiz-grade-sync-lms.test.ts 中较新通知先到、同版本其他学生、通知版本过高三例在原实现失败，修复后通过。test/teaching-tools-postgres.test.ts 用同一答卷从 5 分更正到 0 分，对照评分历史、学生回读、冻结 CSV 与样例补拉。合并后含隔离数据库的 73 项通过。正式成绩推送及机构授权取数仍未接通，保留开放。"]];
+            const repo=context.repo, api=github.rest.issues;
+            const labels={verify:'待验证',partial:'部分完成'};
+            for(const [key,name] of Object.entries(labels)){
+              try {await api.getLabel({...repo,name})}
+              catch(e){if(e.status!==404)throw e;await api.createLabel({...repo,name,color:key==='verify'?'D4C5F9':'BFDADC'})}
+            }
+            for(const [issue_number,state,msg] of rows){
+              const target={...repo,issue_number};
+              const issue=(await api.get(target)).data;
+              if(issue.pull_request || issue.user.login!=='github-actions[bot]')throw Error('Unexpected issue '+issue_number);
+              if(issue.state==='closed' && state!=='done')continue;
+              const marker='<!-- eduskit-logic-closure-1216 -->';
+              const body='**'+(labels[state]||'已完成')+' · 主线代码和自动化复核**\n\n'+msg+'\n\n本轮按代码与自动化验收，未执行真机调试，不代表已发布。\n\n'+marker;
+              const comments=(await api.listComments({...target,per_page:100})).data;
+              const prev=comments.find(c=>c.user.login==='github-actions[bot]' && c.body.includes(marker));
+              if(!prev)await api.createComment({...target,body});
+              else if(prev.body!==body)await api.updateComment({...repo,comment_id:prev.id,body});
+              const names=issue.labels.map(l=>l.name);
+              if(labels[state]&&!names.includes(labels[state]))await api.addLabels({...target,labels:[labels[state]]});
+              for(const name of Object.values(labels))if(name!==labels[state]&&names.includes(name))await api.removeLabel({...target,name});
+              if(state==='done'&&issue.state==='open')await api.update({...target,state:'closed',state_reason:'completed'});
+              core.info('Recorded '+issue_number);
+              await new Promise(resolve=>setTimeout(resolve,2100));
+            }
