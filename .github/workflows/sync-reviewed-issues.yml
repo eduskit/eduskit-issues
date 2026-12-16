@@ -14,7 +14,7 @@ jobs:
       - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
         with:
           script: |
-            const rows=[[71, "partial", "样例教务已修复离线漏分。test/quiz-grade-sync-lms.test.ts 中较新通知先到、同版本其他学生、通知版本过高三例在原实现失败，修复后通过。test/teaching-tools-postgres.test.ts 用同一答卷从 5 分更正到 0 分，对照评分历史、学生回读、冻结 CSV 与样例补拉。合并后含隔离数据库的 73 项通过。正式成绩推送及机构授权取数仍未接通，保留开放。"]];
+            const rows=[[70, "partial", "已合并服务端开题时间定位。test/quiz-location-wire.test.ts 覆盖 HTTP 和 gRPC 传输，test/recording-assets-multi-file-postgres.test.ts 在隔离数据库验证本人已提交且已公布、未提交、跨机构、被移除、重新签发及删除后拒绝。另验证重复题干、切段空隙、重叠及片内时长。合并后 64 项通过。定位响应不含播放地址。未部署，开题时间不能代表实际讲解时刻，播放器入口和讲解标记仍未接通。"]];
             const repo=context.repo, api=github.rest.issues;
             const labels={verify:'待验证',partial:'部分完成'};
             for(const [key,name] of Object.entries(labels)){
